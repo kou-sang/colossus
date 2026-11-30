@@ -331,6 +331,16 @@ export const SHOULDER_GUIDES = {
     ],
     tip: 'Complementa a la rotación externa: un manguito rotador equilibrado protege el hombro en los empujes.',
   },
+  'ROTACION EXTERNA CON CODO EN LA RODILLA': {
+    family: 'extRot',
+    steps: [
+      'Siéntate en un banco y sube el pie del lado que vas a trabajar, con la rodilla doblada a la altura del pecho.',
+      'Apoya el codo sobre esa rodilla, con el brazo a la altura del hombro y el antebrazo hacia adelante sosteniendo una mancuerna liviana.',
+      'Gira el antebrazo hacia arriba como una pulseada hasta que quede vertical, sin mover el codo de la rodilla.',
+      'Baja despacio hasta la posición inicial y completa las repeticiones antes de cambiar de lado.',
+    ],
+    tip: 'Trabaja el infraespinoso, en el omóplato: usa poco peso y no dejes que la mancuerna caiga en la bajada.',
+  },
   'ROTACION EXTERNA CON MANCUERNA': {
     family: 'extRot',
     steps: [

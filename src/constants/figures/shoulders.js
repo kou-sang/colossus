@@ -263,6 +263,18 @@ const cubanPress = (phase) => {
  * Rotadores. o.mode: 'ext' (polea, rotación externa), 'int' (polea, rotación interna), 'lying' (mancuerna acostado de costado).
  */
 const rotation = (o = {}) => (phase) => {
+  if (o.mode === 'knee') {
+    // "Pulseada": sentado, pie izquierdo sobre el banco y codo apoyado en esa rodilla; el antebrazo gira hacia arriba.
+    const P = [0, BENCH_TOP - 9, 0];
+    const pose = {
+      pelvis: { at: P, pitch: -4 }, neck: { flex: 5 },
+      legL: { to: [42, BENCH_TOP - BODY.ankleH, 12], pole: [0.6, -1, 0.2] }, footL: { flat: true },
+      legR: { to: [34, ANKLE_Y, -14], pole: [1, -0.5, -0.15] }, footR: { flat: true, out: 8 },
+      armL: { e: 70, p: 25, b: 95, r: mix(-55, 45, phase) }, handL: { pr: 90, grip: 'fist' },
+      armR: { e: 20, p: 20, b: 60 }, handR: { pr: 90, grip: 'open' },
+    };
+    return scene(pose, (sk) => [E.flatBench(-30, 52, BENCH_TOP), E.dumbbell(fist(sk, 'L'), sk.arms.L.hand.thumb, { r: 4.5 })]);
+  }
   if (o.mode === 'lying') {
     const pose = {
       pelvis: { at: [0, FLOOR_Y - 17, 0], pitch: -90, roll: 90 },
@@ -359,6 +371,7 @@ export const SHOULDER_FIGURES = {
   'PRESS CUBANO': { build: cubanPress, view: 'front' },
   'ROTACION EXTERNA EN POLEA': { build: rotation({ mode: 'ext' }), view: 'top' },
   'ROTACION INTERNA EN POLEA': { build: rotation({ mode: 'int' }), view: 'top' },
+  'ROTACION EXTERNA CON CODO EN LA RODILLA': { build: rotation({ mode: 'knee' }) },
   'ROTACION EXTERNA CON MANCUERNA': { build: rotation({ mode: 'lying' }), view: 'front' },
   'FLEXIONES PIKE': { build: pikePushUp },
   'PARADA DE MANOS': { build: handstand },
