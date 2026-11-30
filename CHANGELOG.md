@@ -17,6 +17,20 @@ Cada versión se etiqueta en git como `vX.Y.Z` y la versión vigente se toma de 
 
 ## [Unreleased]
 
+## [4.12.0] - 2026-11-30
+
+### Added
+- **Espalda por músculo** (cada uno con dibujo, técnica y consejo propios):
+  - Trapecio medio y romboides: remo escapular en polea, remo alto en polea (codos abiertos a la cara).
+  - Dorsal y redondo mayor: remo bajo a una mano, jalón con brazo recto unilateral.
+  - Serrato anterior: punch en polea, flexiones escapulares.
+  - Manguito rotador (infraespinoso): rotación externa a 90° en polea, rotación externa con banda.
+- **Hombros en polea**:
+  - Anterior: vuelo anterior con cuerda, vuelo anterior de espaldas a la polea, press de hombros en polea.
+  - Lateral: vuelo lateral por detrás de la espalda, vuelos laterales bilaterales (cables cruzados), vuelo lateral sentado.
+  - Posterior: vuelo posterior unilateral, vuelo posterior en polea baja (inclinado), face pull de rodillas, elevaciones en Y en polea.
+- Catálogo: 413 → 431 ejercicios.
+
 ## [4.11.0] - 2026-11-30
 
 ### Added

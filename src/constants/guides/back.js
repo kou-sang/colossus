@@ -191,6 +191,66 @@ export const BACK_GUIDES = {
     ],
     tip: 'Cuanto más abiertos los pies, más fácil mantener la cadera quieta: ciérralos a medida que progreses.',
   },
+  'REMO ESCAPULAR EN POLEA': {
+    family: 'seatedRow',
+    steps: [
+      'Siéntate en la polea baja con la barra a la altura del pecho, los brazos estirados y el torso derecho.',
+      'Deja que el peso tire de los hombros hacia adelante, separando los omóplatos.',
+      'Sin doblar los codos, junta los omóplatos llevando los hombros hacia atrás.',
+      'Sostén un segundo con el pecho alto y vuelve a separarlos despacio.',
+    ],
+    tip: 'El recorrido es corto: solo se mueven los omóplatos, lo que aísla el trapecio medio y los romboides.',
+  },
+  'REMO ALTO EN POLEA': {
+    family: 'seatedRow',
+    steps: [
+      'Coloca la polea a la altura de los hombros con una cuerda y siéntate frente a ella.',
+      'Toma la cuerda con las palmas hacia abajo y los brazos estirados a la altura del pecho.',
+      'Tira hacia el cuello abriendo los codos a los costados, a la misma altura que las manos.',
+      'Junta los omóplatos al final y vuelve estirando los brazos sin encorvarte.',
+    ],
+    tip: 'Con los codos altos el trabajo pasa del dorsal al trapecio medio y al deltoides posterior.',
+  },
+  'REMO BAJO A UNA MANO': {
+    family: 'seatedRow',
+    steps: [
+      'Siéntate en la polea baja con una manija simple y apoya la mano libre en el muslo.',
+      'Estira el brazo de trabajo dejando que el hombro avance un poco.',
+      'Rema llevando el codo pegado al costado hasta que la mano llegue a la cintura.',
+      'Vuelve controlando y completa las repeticiones antes de cambiar de brazo.',
+    ],
+    tip: 'Trabajar un lado a la vez corrige diferencias entre brazos y permite más rango en el dorsal.',
+  },
+  'JALON CON BRAZO RECTO UNILATERAL': {
+    family: 'straightArm',
+    steps: [
+      'Toma una manija simple de la polea alta y aléjate un paso con el torso un poco inclinado.',
+      'Con el codo casi estirado, empieza con la mano a la altura de la cabeza.',
+      'Baja la mano en arco hasta el costado del muslo, sintiendo el dorsal bajo la axila.',
+      'Sube despacio hasta estirar el lateral del tronco y repite; luego cambia de lado.',
+    ],
+    tip: 'Sin bíceps en juego el esfuerzo queda en dorsal y redondo mayor: piensa en bajar el codo, no la mano.',
+  },
+  'PUNCH EN POLEA': {
+    family: 'cablePress',
+    steps: [
+      'Da la espalda a una polea a la altura del pecho y toma la manija con una mano, pie contrario adelante.',
+      'Empuja la manija al frente como un golpe hasta estirar el codo.',
+      'Con el brazo ya estirado, lleva el hombro unos centímetros más adelante separando el omóplato.',
+      'Vuelve el hombro atrás y luego el codo, despacio, antes de repetir.',
+    ],
+    tip: 'El último tramo, cuando el hombro avanza, es el que trabaja el serrato: no lo cortes.',
+  },
+  'FLEXIONES ESCAPULARES': {
+    family: 'pushUp',
+    steps: [
+      'Ponte en plancha alta con los brazos estirados y las manos bajo los hombros.',
+      'Sin doblar los codos, deja que el pecho baje entre las manos juntando los omóplatos.',
+      'Empuja el piso redondeando la parte alta de la espalda hasta separar los omóplatos al máximo.',
+      'Mantén el abdomen firme y repite el vaivén de forma lenta.',
+    ],
+    tip: 'Activa el serrato, que estabiliza el omóplato: ayuda a prevenir molestias de hombro en el press.',
+  },
   'REMO BAJO': {
     family: 'seatedRow',
     steps: [

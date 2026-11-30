@@ -131,6 +131,126 @@ export const SHOULDER_GUIDES = {
     ],
     tip: 'Sentado se elimina el impulso de las piernas: es la versión más estricta del vuelo lateral.',
   },
+  'ROTACION EXTERNA A 90 GRADOS EN POLEA': {
+    family: 'extRot',
+    steps: [
+      'Coloca la polea a la altura del hombro y párate frente a ella con una manija simple.',
+      'Sube el brazo al costado hasta la altura del hombro con el codo doblado a 90° y el antebrazo hacia adelante.',
+      'Gira el antebrazo hacia arriba hasta que quede vertical, sin bajar el codo.',
+      'Regresa despacio a la horizontal y repite; luego cambia de lado.',
+    ],
+    tip: 'Imita la posición de lanzar: usa muy poco peso y mantén el codo fijo a la altura del hombro.',
+  },
+  'ROTACION EXTERNA CON BANDA': {
+    family: 'extRot',
+    steps: [
+      'Toma una banda elástica con las dos manos, palmas hacia arriba y codos doblados a 90° pegados a la cintura.',
+      'Comienza con los antebrazos al frente y la banda apenas tensa.',
+      'Abre los antebrazos hacia afuera a la vez, como una puerta, sin despegar los codos.',
+      'Vuelve al centro controlando la banda.',
+    ],
+    tip: 'Es ideal como calentamiento antes de empujar: hazla lenta y sin encoger los hombros.',
+  },
+  'ELEVACIONES EN Y EN POLEA': {
+    family: 'yRaise',
+    steps: [
+      'Párate entre dos poleas bajas y toma cada cable con la mano contraria, cruzados frente a la cadera.',
+      'Con los codos casi estirados, sube los brazos en diagonal hacia arriba y afuera.',
+      'Termina con los brazos en forma de Y por encima de la cabeza, pulgares hacia atrás.',
+      'Baja despacio cruzando de nuevo los cables frente al cuerpo.',
+    ],
+    tip: 'La tensión del cable no desaparece arriba: es un buen ejercicio para el trapecio inferior.',
+  },
+  'VUELO ANTERIOR EN POLEA CON CUERDA': {
+    family: 'frontRaise',
+    steps: [
+      'Engancha una cuerda en la polea baja y párate de espaldas a la columna con la cuerda entre las piernas.',
+      'Toma un extremo con cada mano y los brazos estirados frente a los muslos.',
+      'Eleva las manos juntas al frente hasta la altura de los ojos.',
+      'Baja controlando sin dejar que el cable te tire hacia atrás.',
+    ],
+    tip: 'Las manos juntas con agarre neutro cuidan el hombro y aíslan el deltoides anterior.',
+  },
+  'VUELO ANTERIOR EN POLEA DE ESPALDAS': {
+    family: 'frontRaise',
+    steps: [
+      'Ponte de espaldas a la polea baja y pasa el cable entre las piernas tomando la manija con una mano.',
+      'Da un paso al frente para que el cable quede tenso con la mano junto al muslo.',
+      'Eleva el brazo estirado al frente hasta la altura del hombro.',
+      'Baja despacio y completa el lado antes de cambiar.',
+    ],
+    tip: 'Desde atrás el cable carga el inicio del movimiento, justo donde la mancuerna no pesa.',
+  },
+  'PRESS DE HOMBROS EN POLEA': {
+    family: 'ohp',
+    steps: [
+      'Coloca un banco con respaldo vertical entre dos poleas bajas y toma una manija con cada mano.',
+      'Sube las manijas a la altura de los hombros con los codos debajo de las muñecas.',
+      'Empuja hacia arriba hasta estirar los brazos, juntando un poco las manos.',
+      'Baja hasta la altura de las orejas manteniendo la espalda contra el respaldo.',
+    ],
+    tip: 'El cable mantiene la tensión arriba y abajo, donde con barra el hombro descansa.',
+  },
+  'VUELO LATERAL EN POLEA POR DETRAS': {
+    family: 'lateral',
+    steps: [
+      'Párate de costado a la polea baja y pasa el cable por detrás de la cadera hasta la mano más lejana.',
+      'Empieza con la mano detrás del glúteo y el codo apenas flexionado.',
+      'Abre el brazo hacia el costado hasta la altura del hombro.',
+      'Baja despacio llevando la mano de nuevo por detrás del cuerpo.',
+    ],
+    tip: 'Pasar el cable por detrás alarga el recorrido del deltoides lateral en la posición estirada.',
+  },
+  'VUELOS LATERALES EN POLEA BILATERAL': {
+    family: 'lateral',
+    steps: [
+      'Párate en el centro de dos poleas bajas y toma los cables cruzados, cada uno con la mano contraria.',
+      'Con los brazos frente a la cadera, inclina el torso apenas hacia adelante.',
+      'Abre los dos brazos hacia los costados hasta la altura de los hombros.',
+      'Baja cruzando los cables otra vez frente al cuerpo.',
+    ],
+    tip: 'Trabajar los dos lados a la vez ahorra tiempo y equilibra la fuerza entre hombros.',
+  },
+  'VUELO LATERAL EN POLEA SENTADO': {
+    family: 'lateral',
+    steps: [
+      'Siéntate en un banco al lado de la polea baja y toma la manija con la mano más lejana.',
+      'Apoya la espalda erguida y deja el brazo cruzado frente a la cadera.',
+      'Eleva el brazo al costado hasta la altura del hombro sin balancear el tronco.',
+      'Vuelve despacio a la posición inicial y cambia de lado al terminar.',
+    ],
+    tip: 'Sentado no puedes impulsarte con las piernas: el deltoides lateral hace todo el trabajo.',
+  },
+  'VUELO POSTERIOR UNILATERAL EN POLEA': {
+    family: 'cableRearFly',
+    steps: [
+      'Coloca la polea a la altura del hombro y toma la manija con la mano más lejana, cruzando el pecho.',
+      'Ponte de costado a la columna con el brazo estirado frente al hombro contrario.',
+      'Abre el brazo hacia atrás en horizontal hasta que quede en línea con los hombros.',
+      'Regresa despacio cruzando el pecho y repite; luego cambia de lado.',
+    ],
+    tip: 'A un brazo puedes cruzar más el pecho y estirar mejor el deltoides posterior.',
+  },
+  'VUELO POSTERIOR EN POLEA BAJA': {
+    family: 'rearDelt',
+    steps: [
+      'Párate entre dos poleas bajas y toma los cables cruzados, cada uno con la mano contraria.',
+      'Inclina el tronco casi paralelo al piso con las rodillas un poco flexionadas y la espalda recta.',
+      'Abre los brazos hacia los costados como un pájaro hasta la altura de los hombros.',
+      'Baja cruzando las manos debajo del pecho sin levantar el tronco.',
+    ],
+    tip: 'El cable cruzado mantiene la carga incluso abajo, donde la mancuerna pierde tensión.',
+  },
+  'FACE PULL DE RODILLAS': {
+    family: 'facePull',
+    steps: [
+      'Arrodíllate frente a la polea con la cuerda colocada por encima de la cabeza.',
+      'Toma la cuerda con las palmas hacia adentro y los brazos estirados en diagonal hacia arriba.',
+      'Tira hacia la frente separando las manos y llevando los codos hacia atrás y arriba.',
+      'Gira los antebrazos al final como mostrando los bíceps y vuelve despacio.',
+    ],
+    tip: 'De rodillas no se puede tirar con la cadera: el tirón queda en el manguito y el deltoides posterior.',
+  },
   'VUELOS LATERALES EN POLEA': {
     family: 'lateral',
     steps: [
