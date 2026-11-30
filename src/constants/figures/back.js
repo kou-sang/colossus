@@ -232,18 +232,26 @@ const seatedCableRow = (o = {}) => (phase) => {
     footL: { dir: [0.35, -1, 0] }, footR: { dir: [0.35, -1, 0] },
     neck: { flex: -pitch * 0.4 },
   };
+  if (o.scap) {
+    // Remo escapular: brazos estirados todo el recorrido; solo los omóplatos van de separados a juntos.
+    base.shoulders = { L: { protract: mix(6, -4, phase) }, R: { protract: mix(6, -4, phase) } };
+  }
   const pose = withBody(base, (sk) => {
-    const z = o.wide ? 24 : 3.5;
-    const reach = chestPoint(sk, 30, 14 + 36, 0);
-    const end = chestPoint(sk, o.wide ? 34 : 22, 13, 0);
-    const grip = lerp([reach[0], reach[1] + 6, 0], end, phase);
-    const pole = (side) => [-1, -0.1, sideSign(side) * (o.wide ? 0.9 : 0.25)];
-    return arms(grab(add(grip, [0, 0, z]), pole('L'), o.wide ? 180 : 90), grab(add(grip, [0, 0, -z]), pole('R'), o.wide ? 180 : 90));
+    const z = o.wide || o.high ? 24 : 3.5;
+    const reach = chestPoint(sk, o.high ? 40 : 30, 14 + 36, 0);
+    const end = o.high ? chestPoint(sk, 44, 14, 0) : chestPoint(sk, o.wide ? 34 : 22, 13, 0);
+    const grip = o.scap ? lerp(chestPoint(sk, 36, 52, 0), chestPoint(sk, 36, 50, 0), phase) : lerp([reach[0], reach[1] + 6, 0], end, phase);
+    // Remo alto: codos a la altura de los hombros (polo hacia arriba y afuera).
+    const pole = (side) => (o.high ? [-1, -0.9, sideSign(side) * 0.9] : [-1, -0.1, sideSign(side) * (o.wide ? 0.9 : 0.25)]);
+    const pr = o.wide || o.high ? 180 : 90;
+    if (o.single) return arms({ arm: { e: 30, p: 10, b: 60 }, hand: { pr: 90, grip: 'open' } }, grab(add(grip, [0, 0, -8]), pole('R'), 90));
+    return arms(grab(add(grip, [0, 0, z]), pole('L'), pr), grab(add(grip, [0, 0, -z]), pole('R'), pr));
   });
   return scene(pose, (sk) => {
-    const h = fistMid(sk);
-    const pulley = [feet[0] + 14, FLOOR_Y - 30, 0];
-    return [E.pad([-18, seatY, 0], [30, seatY, 0], 12, 5), E.post([6, seatY + 5, 0], { r: 2 }), E.aabb([feet[0] + 4, FLOOR_Y - 34, -16], [feet[0] + 8, FLOOR_Y, 16], { fill: E.FRAME, bias: -6 }), E.cableColumn(pulley[0] + 6, 0, pulley[1]), E.cable(pulley, h), E.handle(o.wide ? 'bar' : 'v', h, [0, 0, 1], { half: 26, down: [1, 0, 0] })];
+    const h = o.single ? fist(sk, 'R') : fistMid(sk);
+    const pulley = [feet[0] + 14, o.high ? shoulderOf(sk, 'L')[1] - 6 : FLOOR_Y - 30, o.single ? -8 : 0];
+    const handle = o.single ? E.handle('D', h, sk.arms.R.hand.thumb) : o.high ? E.polyline([fist(sk, 'L'), add(h, [6, 0, 0]), fist(sk, 'R')], { color: E.DARK, width: 2.4 }) : E.handle(o.wide || o.scap ? 'bar' : 'v', h, [0, 0, 1], { half: 26, down: [1, 0, 0] });
+    return [E.pad([-18, seatY, 0], [30, seatY, 0], 12, 5), E.post([6, seatY + 5, 0], { r: 2 }), E.aabb([feet[0] + 4, FLOOR_Y - 34, -16], [feet[0] + 8, FLOOR_Y, 16], { fill: E.FRAME, bias: -6 }), E.cableColumn(pulley[0] + 6, pulley[2], pulley[1]), E.cable(pulley, h), handle];
   });
 };
 
@@ -318,20 +326,36 @@ const pulldown = (o = {}) => (phase) => {
   });
 };
 
-// Jalón con brazos rectos (de pie, bisagra leve): de la altura de la cabeza a los muslos.
-const straightArmPulldown = (phase) => {
+// Jalón con brazos rectos (de pie, bisagra leve): de la altura de la cabeza a los muslos. o.single: a una mano.
+const straightArmPulldown = (o = {}) => (phase) => {
   const pose = withBody({ pelvis: { at: [-8, STAND_HIP_Y + 5, 0], pitch: 28 }, ...planted({ stance: 11 }), neck: { flex: -10 } }, (sk) => {
     const hand = (side) => {
       const sh = shoulderOf(sk, side);
       const theta = mix(118, 12, phase) * (Math.PI / 180);
       return [sh[0] + Math.sin(theta) * 49, sh[1] + Math.cos(theta) * 49 * -1 * -1, sideSign(side) * 15];
     };
+    if (o.single) return arms({ arm: { e: 10, p: 30, b: 40 }, hand: { pr: 90, grip: 'open' } }, grab(add(hand('R'), [0, 0, 6]), [-0.4, 1, -0.5], 90));
     return arms(grab(hand('L'), [-0.4, 1, 0.5], 180), grab(hand('R'), [-0.4, 1, -0.5], 180));
   });
   return scene(pose, (sk) => {
-    const h = fistMid(sk);
-    const pulley = [64, FLOOR_Y - 196, 0];
-    return [E.cable(pulley, h), E.cableColumn(pulley[0] + 6, 0, pulley[1]), E.handle('bar', h, [0, 0, 1], { half: 22 })];
+    const h = o.single ? fist(sk, 'R') : fistMid(sk);
+    const pulley = [64, FLOOR_Y - 196, o.single ? -9 : 0];
+    return [E.cable(pulley, h), E.cableColumn(pulley[0] + 6, pulley[2], pulley[1]), o.single ? E.handle('D', h, sk.arms.R.hand.thumb) : E.handle('bar', h, [0, 0, 1], { half: 22 })];
+  });
+};
+
+// Punch en polea (serrato): de pie de espaldas a la polea, empuja al frente y lleva el hombro adelante al final.
+const cablePunch = (phase) => {
+  const pose = withBody({ ...splitStance({ hinge: 6, front: 16, back: -18 }), shoulders: { L: { protract: mix(0, 8, Math.max(0, phase * 2 - 1)) } } }, (sk) => {
+    const sh = shoulderOf(sk, 'L');
+    const start = chestPoint(sk, 40, 16, 14);
+    const end = add(sh, [52, 2, -4]);
+    return arms(grab(lerp(start, end, Math.min(1, phase * 1.6)), [-0.4, 0.4, 1], 90), { arm: { e: 20, p: 40, b: 70 }, hand: { pr: 90, grip: 'open' } });
+  });
+  return scene(pose, (sk) => {
+    const h = fist(sk, 'L');
+    const pulley = [-60, shoulderOf(sk, 'L')[1] + 6, 30];
+    return [E.cableColumn(pulley[0] - 6, pulley[2], pulley[1]), E.cable(pulley, h), E.handle('D', h, sk.arms.L.hand.thumb)];
   });
 };
 
@@ -533,7 +557,12 @@ export const BACK_FIGURES = {
   'JALON TRAS NUCA': { build: pulldown({ grip: 38, pr: 90, behind: true }), view: 'front' },
   'JALON UNILATERAL': { build: pulldown({ single: true, grip: 14 }), view: 'front' },
   'JALON AL PECHO EN MAQUINA': { build: pulldown({ machine: true, grip: 30, pr: 60 }) },
-  'JALON CON BRAZOS RECTOS': { build: straightArmPulldown },
+  'JALON CON BRAZOS RECTOS': { build: straightArmPulldown() },
+  'JALON CON BRAZO RECTO UNILATERAL': { build: straightArmPulldown({ single: true }), view: 'front' },
+  'REMO ESCAPULAR EN POLEA': { build: seatedCableRow({ scap: true, lean0: -4 }), view: 'top' },
+  'REMO ALTO EN POLEA': { build: seatedCableRow({ high: true, lean0: -2 }), view: 'top' },
+  'REMO BAJO A UNA MANO': { build: seatedCableRow({ single: true, lean0: 14 }), view: 'top' },
+  'PUNCH EN POLEA': { build: cablePunch, view: 'top' },
   DOMINADAS: { build: hangPull({ grip: 30 }), view: 'front' },
   'DOMINADAS SUPINAS': { build: hangPull({ grip: 17, pr: 0 }), view: 'front' },
   'DOMINADAS AGARRE NEUTRO': { build: hangPull({ grip: 15, pr: 90, handles: true }), view: 'front' },

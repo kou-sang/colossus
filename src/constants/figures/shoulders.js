@@ -58,6 +58,11 @@ const overheadPress = (o = {}) => (phase) => {
     if (o.gear === 'barbell' || o.gear === 'smith') items.push(E.barbell(fistMid(sk), { plateR: 17 }));
     if (o.gear === 'smith') items.push(E.smithRails(fistMid(sk)[0] - 2));
     if (o.gear === 'dumbbell' || !o.gear) ['L', 'R'].forEach((side) => items.push(E.dumbbell(fist(sk, side), sk.arms[side].hand.thumb)));
+    if (o.gear === 'cable') ['L', 'R'].forEach((side) => {
+      // Dos poleas bajas a los costados del banco: el cable sube por fuera del codo.
+      const pulley = [shoulderOf(sk, side)[0] - 4, FLOOR_Y - 10, sideSign(side) * 52];
+      items.push(E.cableColumn(pulley[0], pulley[2], pulley[1]), E.cable(pulley, fist(sk, side)), E.handle('D', fist(sk, side), sk.arms[side].hand.thumb));
+    });
     if (o.gear === 'kettlebell') items.push(E.kettlebell(fist(sk, 'L'), { up: scale(sk.arms.L.hand.dir, -1), across: sk.arms.L.hand.thumb }));
     if (o.gear === 'machine') ['L', 'R'].forEach((side) => items.push(E.lever(add(shoulderOf(sk, side), [-26, 6, sideSign(side) * 8]), fist(sk, side)), E.handle('D', fist(sk, side), sk.arms[side].hand.thumb)));
     if (o.gear === 'machine') items.push(E.weightStack(sk.pelvis.o[0] - 36, 0));
@@ -104,10 +109,18 @@ const raise = (o = {}) => (phase) => {
   return scene(pose, (sk) => {
     const items = [setupProps(sk)];
     const sides = o.single ? ['L'] : ['L', 'R'];
-    if (o.gear === 'cable') {
+    if (o.gear === 'cable' && o.rope) {
+      // Cuerda: una sola polea baja entre los pies, las dos manos juntas.
+      const mid = fistMid(sk);
+      const pulley = [shoulderOf(sk, 'L')[0] + 26, FLOOR_Y - 10, 0];
+      items.push(E.cableColumn(pulley[0] + 6, 0, pulley[1]), E.cable(pulley, add(mid, [0, 2, 0])), E.polyline([fist(sk, 'L'), add(mid, [0, 3, 0]), fist(sk, 'R')], { color: E.DARK, width: 2.4 }));
+    } else if (o.gear === 'cable') {
       sides.forEach((side) => {
-        const pulley = [shoulderOf(sk, side)[0] + (plane === 0 ? -16 : 4), FLOOR_Y - 10, (o.single ? -1 : sideSign(side) * -1) * 26];
-        items.push(E.cableColumn(pulley[0], pulley[2], pulley[1]), E.cable(pulley, fist(sk, side)), E.handle('D', fist(sk, side), sk.arms[side].hand.thumb));
+        // fromBehind: polea baja detrás (el cable pasa entre las piernas); behind: el cable cruza por detrás de la cadera.
+        const dx = o.fromBehind ? -40 : o.behind ? -12 : plane === 0 ? -16 : 4;
+        const z = o.fromBehind ? 0 : (o.single ? -1 : sideSign(side) * -1) * 26;
+        const pulley = [shoulderOf(sk, side)[0] + dx, FLOOR_Y - 10, z];
+        items.push(E.cableColumn(pulley[0] - (o.fromBehind ? 6 : 0), pulley[2], pulley[1]), E.cable(pulley, fist(sk, side)), E.handle('D', fist(sk, side), sk.arms[side].hand.thumb));
       });
     } else if (o.gear === 'machine') {
       sides.forEach((side) => {
@@ -198,23 +211,39 @@ const rearDelt = (o = {}) => (phase) => {
     };
     const pole = (side) => (o.mode === 'machine' || o.mode === 'cable' ? [-0.5, -0.5, sideSign(side)] : add(scale(sk.chest.basis.fwd, -1), [0, 0, sideSign(side) * 0.8]));
     const pr = o.mode === 'y' ? 90 : o.mode === 'machine' ? 180 : 180;
+    // Unilateral: el brazo libre queda relajado al costado.
+    if (o.single) return arms(grab(hand('L'), pole('L'), 90), { arm: { e: 8, p: 30, b: 20 }, hand: { pr: 90, grip: 'open' } });
     return arms(grab(hand('L'), pole('L'), pr), grab(hand('R'), pole('R'), pr));
   });
   return scene(pose, (sk) => {
     const items = [props(sk)];
     if (o.mode === 'machine') ['L', 'R'].forEach((side) => items.push(E.lever(add(shoulderOf(sk, side), [16, -24, sideSign(side) * 2]), add(fist(sk, side), [0, -6, 0])), E.rod(add(fist(sk, side), [0, -6, 0]), add(fist(sk, side), [0, 4, 0]), 1.3)));
-    else if (o.mode === 'cable') ['L', 'R'].forEach((side) => {
+    else if (o.mode === 'cable') (o.single ? ['L'] : ['L', 'R']).forEach((side) => {
       const pulley = [shoulderOf(sk, side)[0] + 40, shoulderOf(sk, side)[1], -sideSign(side) * 66];
       items.push(E.cableColumn(pulley[0], pulley[2], pulley[1]), E.cable(pulley, fist(sk, side)));
+      if (o.single) items.push(E.handle('D', fist(sk, side), sk.arms[side].hand.thumb));
+    });
+    else if (o.gear === 'cable') ['L', 'R'].forEach((side) => {
+      // Inclinado entre dos poleas bajas: cada cable cruza por debajo del pecho hacia la mano contraria.
+      const pulley = [shoulderOf(sk, side)[0] + 6, FLOOR_Y - 10, -sideSign(side) * 44];
+      items.push(E.cableColumn(pulley[0], pulley[2], pulley[1]), E.cable(pulley, fist(sk, side)), E.handle('D', fist(sk, side), sk.arms[side].hand.thumb));
     });
     else ['L', 'R'].forEach((side) => items.push(E.dumbbell(fist(sk, side), sk.arms[side].hand.thumb, { r: 5 })));
     return items;
   });
 };
 
-// Face pull: soga a la altura de la cara, se tira separando las manos con los codos altos.
-const facePull = (phase) => {
-  const pose = withBody(stand({ stance: 12, drop: 2, pitch: -4 }), (sk) => {
+// Face pull: soga a la altura de la cara, se tira separando las manos con los codos altos. o.kneel: de rodillas.
+const kneelingBase = () => {
+  const knee = [0, FLOOR_Y - 4.5, 0];
+  return {
+    pelvis: { at: madd(knee, [[0.05, -1, 0], BODY.thigh]), pitch: -4 }, neck: { flex: -6 },
+    legL: { to: [knee[0] - 32, FLOOR_Y - 5, 10], pole: [1, 0.5, 0] }, legR: { to: [knee[0] - 32, FLOOR_Y - 5, -10], pole: [1, 0.5, 0] },
+    footL: { dir: [-1, 0.2, 0] }, footR: { dir: [-1, 0.2, 0] },
+  };
+};
+const facePull = (o = {}) => (phase) => {
+  const pose = withBody(o.kneel ? kneelingBase() : stand({ stance: 12, drop: 2, pitch: -4 }), (sk) => {
     const hand = (side) => {
       const s = sideSign(side);
       const sh = shoulderOf(sk, side);
@@ -225,9 +254,12 @@ const facePull = (phase) => {
     return arms(grab(hand('L'), [-0.5, -0.2, 1], 90), grab(hand('R'), [-0.5, -0.2, -1], 90));
   });
   return scene(pose, (sk) => {
-    const pulley = [shoulderOf(sk, 'L')[0] + 70, shoulderOf(sk, 'L')[1] - 10, 0];
+    // De rodillas la polea queda arriba de la cabeza y el tirón va en diagonal hacia la cara.
+    const pulley = [shoulderOf(sk, 'L')[0] + 70, shoulderOf(sk, 'L')[1] - (o.kneel ? 60 : 10), 0];
     const mid = fistMid(sk);
-    return [E.cableColumn(pulley[0] + 6, 0, pulley[1]), E.cable(pulley, add(mid, [4, 0, 0])), E.polyline([fist(sk, 'L'), add(mid, [6, 0, 0]), fist(sk, 'R')], { color: E.DARK, width: 2.4 })];
+    const items = [E.cableColumn(pulley[0] + 6, 0, pulley[1]), E.cable(pulley, add(mid, [4, 0, 0])), E.polyline([fist(sk, 'L'), add(mid, [6, 0, 0]), fist(sk, 'R')], { color: E.DARK, width: 2.4 })];
+    if (o.kneel) items.push(E.pad([-8, FLOOR_Y - 1, 0], [8, FLOOR_Y - 1, 0], 12, 2));
+    return items;
   });
 };
 
@@ -274,6 +306,21 @@ const rotation = (o = {}) => (phase) => {
       armR: { e: 20, p: 20, b: 60 }, handR: { pr: 90, grip: 'open' },
     };
     return scene(pose, (sk) => [E.flatBench(-30, 52, BENCH_TOP), E.dumbbell(fist(sk, 'L'), sk.arms.L.hand.thumb, { r: 4.5 })]);
+  }
+  if (o.mode === 'ext90') {
+    // Brazo a 90° de abducción y codo a 90°: el antebrazo gira de horizontal (adelante) a vertical; polea al frente.
+    const pose = { ...stand({ stance: 11 }), armL: { e: 86, p: 90, b: 90, r: mix(-5, 85, phase) }, handL: { pr: 90, grip: 'fist' }, armR: { e: 6, p: 40, b: 70 }, handR: { pr: 90, grip: 'open' } };
+    return scene(pose, (sk) => {
+      const h = fist(sk, 'L');
+      const pulley = [h[0] + 70, shoulderOf(sk, 'L')[1] + 4, shoulderOf(sk, 'L')[2] + 20];
+      return [E.cableColumn(pulley[0], pulley[2], pulley[1]), E.cable(pulley, h), E.handle('D', h, sk.arms.L.hand.thumb)];
+    });
+  }
+  if (o.mode === 'band') {
+    // Banda entre las manos, codos pegados al cuerpo: los antebrazos se abren hacia afuera a la vez.
+    const r = mix(-25, 55, phase);
+    const pose = { ...stand({ stance: 11 }), armL: { e: 4, p: 70, b: 90, r }, armR: { e: 4, p: 70, b: 90, r }, handL: { pr: 0, grip: 'fist' }, handR: { pr: 0, grip: 'fist' } };
+    return scene(pose, (sk) => [E.band(fist(sk, 'L'), fist(sk, 'R'), { width: 2.4 })]);
   }
   if (o.mode === 'lying') {
     const pose = {
@@ -356,6 +403,18 @@ export const SHOULDER_FIGURES = {
   'VUELO LATERAL INCLINADO': { build: raise({ single: true, lean: true, e0: 18, e1: 90 }), view: 'front' },
   'VUELO LATERAL ACOSTADO': { build: lyingLateral, view: 'front' },
   'VUELOS ANTERIORES': { build: raise({ plane: 0, alternate: true }) },
+  'VUELO ANTERIOR EN POLEA CON CUERDA': { build: raise({ plane: 0, gear: 'cable', rope: true, e1: 90, pr: 90 }) },
+  'VUELO ANTERIOR EN POLEA DE ESPALDAS': { build: raise({ plane: 0, gear: 'cable', single: true, fromBehind: true, e1: 88 }) },
+  'VUELO LATERAL EN POLEA POR DETRAS': { build: raise({ gear: 'cable', single: true, behind: true, e0: 6, e1: 82 }), view: 'front' },
+  'VUELOS LATERALES EN POLEA BILATERAL': { build: raise({ gear: 'cable', e0: 16, e1: 84 }), view: 'front' },
+  'VUELO LATERAL EN POLEA SENTADO': { build: raise({ gear: 'cable', single: true, seated: true, e1: 80 }), view: 'front' },
+  'ELEVACIONES EN Y EN POLEA': { build: raise({ gear: 'cable', plane: 55, e0: 20, e1: 150, bend: 8 }), view: 'front' },
+  'PRESS DE HOMBROS EN POLEA': { build: overheadPress({ gear: 'cable', seated: true }), view: 'front' },
+  'VUELO POSTERIOR UNILATERAL EN POLEA': { build: rearDelt({ mode: 'cable', single: true }), view: 'top' },
+  'VUELO POSTERIOR EN POLEA BAJA': { build: rearDelt({ mode: 'bent', gear: 'cable' }), view: 'front' },
+  'FACE PULL DE RODILLAS': { build: facePull({ kneel: true }) },
+  'ROTACION EXTERNA A 90 GRADOS EN POLEA': { build: rotation({ mode: 'ext90' }), view: 'front' },
+  'ROTACION EXTERNA CON BANDA': { build: rotation({ mode: 'band' }), view: 'top' },
   'VUELOS ANTERIORES EN POLEA': { build: raise({ plane: 0, gear: 'cable', single: true, e1: 92 }) },
   'VUELOS ANTERIORES CON DISCO': { build: raise({ plane: 0, gear: 'plate', pr: 90, bend: 6, e1: 95 }) },
   'VUELOS ANTERIORES CON BARRA': { build: raise({ plane: 0, gear: 'barbell', e1: 88, bend: 8 }) },
@@ -365,7 +424,7 @@ export const SHOULDER_FIGURES = {
   'ELEVACIONES EN Y': { build: rearDelt({ mode: 'y' }), view: 'front' },
   'PEC DECK INVERTIDO': { build: rearDelt({ mode: 'machine' }), view: 'top' },
   'CRUCE POSTERIOR EN POLEA': { build: rearDelt({ mode: 'cable' }), view: 'top' },
-  'FACE PULL': { build: facePull, view: 'top' },
+  'FACE PULL': { build: facePull(), view: 'top' },
   'REMO MENTON': { build: uprightRow({}), view: 'front' },
   'REMO MENTON EN POLEA': { build: uprightRow({ gear: 'cable' }) },
   'PRESS CUBANO': { build: cubanPress, view: 'front' },

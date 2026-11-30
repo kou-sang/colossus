@@ -15,9 +15,9 @@ describe('catálogo de ejercicios', () => {
     expect(CATALOG_INTEGRITY_PROBLEMS).toEqual([]);
   });
 
-  it('ronda los 400 ejercicios y ya no incluye Baile ni Deportes', () => {
+  it('tiene entre 380 y 500 ejercicios y ya no incluye Baile ni Deportes', () => {
     expect(names.length).toBeGreaterThanOrEqual(380);
-    expect(names.length).toBeLessThan(430);
+    expect(names.length).toBeLessThan(500);
     const categories = new Set(Object.values(EXERCISE_CATALOG).map((entry) => entry.category));
     expect([...categories].filter((category) => category === 'BAILE' || category === 'DEPORTES')).toEqual([]);
     expect(Object.keys(CATEGORIES)).not.toContain('BAILE');

@@ -203,6 +203,8 @@ const pushUp = (o = {}) => (phase) => {
   let shoulderH = mix(top, bottom, Math.min(1, phase * (o.plyo ? 2 : 1)));
   // Liberación de manos: 0 arriba, 0.5 abajo con las manos apoyadas, 1 pecho en el piso con las manos despegadas.
   if (o.release) shoulderH = phase < 0.25 ? top : phase < 0.75 ? bottom : 14;
+  // Escapulares: brazos estirados; solo bajan y suben los omóplatos (pecho entre las manos → espalda redonda).
+  if (o.scap) shoulderH = mix(50, 47.5, phase);
   if (o.plyo) shoulderH = phase <= 0.5 ? mix(top, bottom, phase * 2) : mix(bottom, top + 10, (phase - 0.5) * 2);
   const body = plankBody({ shoulderH, toeX: o.knees ? -20 : -60, feetY: o.feetY ?? FLOOR_Y, knees: o.knees });
   const handY = o.handY ?? (o.deficit ? FLOOR_Y - deficitH : FLOOR_Y);
@@ -213,6 +215,7 @@ const pushUp = (o = {}) => (phase) => {
     Object.assign(body.pose, { legL: { e: 16, p: 90, b: 0 }, legR: { e: 16, p: 90, b: 0 }, footL: { plantar: -4 }, footR: { plantar: -4 } });
     body.pose.pelvis = { ...body.pose.pelvis, roll: 8 };
   }
+  if (o.scap) body.pose.shoulders = { L: { protract: mix(7, -5, phase) }, R: { protract: mix(7, -5, phase) } };
   const pose = withBody(body.pose, (sk) => {
     const shift = o.archer ? mix(0, 14, phase) : 0;
     const hand = (side) => {
@@ -410,6 +413,7 @@ export const CHEST_FIGURES = {
   'FONDOS PARA PECHO': { build: dips({ leanTop: 18, leanBottom: 34, flare: 0.7, back: 6 }) },
   'FLEXIONES SOBRE LOS DEDOS': { build: pushUp({ fingertips: true }) },
   'FLEXIONES ABIERTAS': { build: pushUp({ width: 31 }), view: 'front' },
+  'FLEXIONES ESCAPULARES': { build: pushUp({ scap: true }), view: 'front' },
   'FLEXIONES DE NUDILLOS': { build: pushUp({ knuckles: true }) },
   'FLEXIONES CON DEFICIT': { build: pushUp({ deficit: true }) },
   'FLEXIONES A UNA MANO': { build: pushUp({ oneArm: true }), view: 'front' },
