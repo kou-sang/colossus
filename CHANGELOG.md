@@ -17,6 +17,17 @@ Cada versión se etiqueta en git como `vX.Y.Z` y la versión vigente se toma de 
 
 ## [Unreleased]
 
+## [4.11.0] - 2026-11-30
+
+### Added
+- **Ejercicios → Buscar por músculo**: mapa del cuerpo (frente y espalda, plegable y con memoria). Cada músculo se pinta según cuántos ejercicios lo entrenan; al tocarlo, la lista muestra solo esos ejercicios ordenados por el % del estímulo que recibe ese músculo (mínimo 10 %, 5 % en manos y pies). Tocarlo otra vez o "Quitar" limpia el filtro.
+- **10 variantes de flexiones**, cada una con dibujo propio (3 fases × 3 vistas), técnica paso a paso y consejo: abiertas, de nudillos, con déficit (paraletas), a una mano, en T, en pared, con liberación de manos, esfinge (de tigre), hindúes (dive bomber) y con balón medicinal.
+- **Rotación externa con codo en la rodilla** ("pulseada con mancuerna"): sentado, pie sobre el banco y codo apoyado en la rodilla; trabaja el infraespinoso (manguito rotador, en el omóplato).
+
+### Changed
+- La lista de ejercicios sin búsqueda ni músculo elegido se agrupa por categoría en **secciones desplegables** (cerradas por defecto; cada una recuerda si quedó abierta). Al buscar o filtrar por músculo se muestra la lista directa.
+- Catálogo: 402 → 413 ejercicios.
+
 ## [4.10.0] - 2026-11-04
 
 ### Changed

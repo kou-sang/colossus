@@ -1,5 +1,5 @@
 import * as E from '../../utils/figure/equipment';
-import { add, ANKLE_Y, arms, chestPoint, fist, fistMid, FLOOR_Y, grab, lerp, madd, mix, norm, palmDown, pelvisFromShoulders, scale, scene, shoulderOf, sideSign, sub, withBody } from './common';
+import { add, ANKLE_Y, arms, BODY, chestPoint, fist, fistMid, FLOOR_Y, grab, lerp, madd, mix, norm, palmDown, pelvisFromShoulders, scale, scene, shoulderOf, sideSign, sub, withBody } from './common';
 import { plankBody, seated, splitStance, supineBench } from './setups';
 
 /*
@@ -196,13 +196,23 @@ const svend = (phase) => {
  * handY (manos elevadas), rings, diamond, archer, spider, plyo, pseudo, fingertips }.
  */
 const pushUp = (o = {}) => (phase) => {
-  const top = 50 + (o.handY ? FLOOR_Y - o.handY : 0);
-  const bottom = (o.diamond ? 21 : 17) + (o.handY ? FLOOR_Y - o.handY : 0);
+  // Déficit: manos sobre paraletas de 14 cm y el pecho baja por debajo de las manos.
+  const deficitH = o.deficit ? 14 : 0;
+  const top = 50 + (o.handY ? FLOOR_Y - o.handY : 0) + deficitH;
+  const bottom = (o.diamond ? 21 : o.oneArm ? 26 : o.deficit ? 27 : 17) + (o.handY ? FLOOR_Y - o.handY : 0);
   let shoulderH = mix(top, bottom, Math.min(1, phase * (o.plyo ? 2 : 1)));
+  // Liberación de manos: 0 arriba, 0.5 abajo con las manos apoyadas, 1 pecho en el piso con las manos despegadas.
+  if (o.release) shoulderH = phase < 0.25 ? top : phase < 0.75 ? bottom : 14;
   if (o.plyo) shoulderH = phase <= 0.5 ? mix(top, bottom, phase * 2) : mix(bottom, top + 10, (phase - 0.5) * 2);
   const body = plankBody({ shoulderH, toeX: o.knees ? -20 : -60, feetY: o.feetY ?? FLOOR_Y, knees: o.knees });
-  const handY = o.handY ?? FLOOR_Y;
+  const handY = o.handY ?? (o.deficit ? FLOOR_Y - deficitH : FLOOR_Y);
   const airborne = o.plyo && phase > 0.6;
+  const released = o.release && phase >= 0.75;
+  if (o.oneArm) {
+    // Una mano: piernas abiertas para tener base y la pelvis apenas rotada hacia el brazo de apoyo.
+    Object.assign(body.pose, { legL: { e: 16, p: 90, b: 0 }, legR: { e: 16, p: 90, b: 0 }, footL: { plantar: -4 }, footR: { plantar: -4 } });
+    body.pose.pelvis = { ...body.pose.pelvis, roll: 8 };
+  }
   const pose = withBody(body.pose, (sk) => {
     const shift = o.archer ? mix(0, 14, phase) : 0;
     const hand = (side) => {
@@ -210,12 +220,16 @@ const pushUp = (o = {}) => (phase) => {
       const width = o.diamond ? 4 : o.width ?? 21;
       const x = body.shoulderX + (o.handX ?? 2) + (o.diamond ? 10 : 0);
       if (airborne) return [x + 4, handY - 14, s * 16];
-      return [x, handY - (o.rings ? 6 : 2.6), s * width];
+      if (o.oneArm) return [x, handY - 2.6, -6];
+      if (o.ball && side === 'L') return [x, FLOOR_Y - 24, s * width];
+      return [x, handY - (o.rings || o.deficit ? 6 : 2.6), s * width];
     };
     const pole = (side) => (o.diamond ? [-1, -0.1, sideSign(side) * 0.25] : o.pseudo ? [-1, -0.3, sideSign(side) * 0.2] : [-0.7, -0.3, sideSign(side) * 0.85]);
     const handSpec = (side) => {
       if (airborne) return { arm: { to: hand(side), pole: pole(side) }, hand: { pr: 160, grip: 'open', flex: -20 } };
-      if (o.rings) return grab(hand(side), pole(side), 90);
+      if (released) return { arm: { e: 95, p: 90, b: 8 }, hand: { pr: 180, grip: 'flat' } };
+      if (o.rings || o.deficit) return grab(hand(side), pole(side), 90);
+      if (o.knuckles) return { arm: { to: add(hand(side), [0, -4, 0]), pole: pole(side) }, hand: { pr: 90, grip: 'fist' } };
       const spec = palmDown(hand(side), pole(side), o.pseudo ? 40 : o.diamond ? 140 : 100);
       if (o.fingertips) {
         // Sobre la punta de los dedos: la palma no toca el piso, la mano queda casi vertical y abierta.
@@ -224,7 +238,8 @@ const pushUp = (o = {}) => (phase) => {
       }
       return spec;
     };
-    const left = handSpec('L');
+    // Una mano: el brazo libre va detrás de la espalda.
+    const left = o.oneArm ? { arm: { to: chestPoint(sk, 12, -14, 4), pole: [0, -1, 1] }, hand: { pr: 0, grip: 'open' } } : handSpec('L');
     const right = handSpec('R');
     if (o.archer) {
       left.arm.to = left.arm.to ? add(left.arm.to, [0, 0, 0]) : left.arm.to;
@@ -243,10 +258,94 @@ const pushUp = (o = {}) => (phase) => {
     const items = [];
     if (o.feetY) items.push(E.plyoBox(-72, -46, FLOOR_Y - o.feetY));
     if (o.handY) items.push(E.flatBench(sk.arms.L.hand.wrist[0] - 14, sk.arms.L.hand.wrist[0] + 60, o.handY));
+    if (o.deficit) {
+      // Paraletas: barra a la altura de la mano y dos patas al piso.
+      ['L', 'R'].forEach((side) => {
+        const [hx, , z] = sk.arms[side].hand.wrist;
+        items.push(E.rod([hx - 10, handY, z], [hx + 10, handY, z], 1.4), E.line([hx - 9, handY, z], [hx - 11, FLOOR_Y, z]), E.line([hx + 9, handY, z], [hx + 11, FLOOR_Y, z]));
+      });
+    }
+    if (o.ball) {
+      const [bx, , bz] = sk.arms.L.hand.wrist;
+      items.push(E.ball([bx, FLOOR_Y - 11, bz], 11));
+    }
     if (o.rings) items.push(E.straps([sk.arms.L.hand.wrist[0] + 6, FLOOR_Y - 200, 0], [fist(sk, 'L'), fist(sk, 'R')], { rings: true }));
     if (o.plyo && phase > 0.6) items.push(E.line([sk.arms.L.hand.wrist[0], FLOOR_Y - 4, 22], [sk.arms.L.hand.wrist[0], FLOOR_Y - 10, 22], { color: E.GEAR, width: 1.2, dash: true }));
     return items;
   });
+};
+
+// Flexiones en T: arriba → abajo → giro a plancha lateral con el brazo libre hacia el techo.
+const tPushUp = (phase) => {
+  if (phase < 0.75) return pushUp({})(phase);
+  const body = plankBody({ shoulderH: 50, toeX: -60, roll: 75 });
+  Object.assign(body.pose, { legL: { e: 0, p: 0, b: 0 }, legR: { e: 0, p: 0, b: 0 }, footL: { plantar: 10 }, footR: { plantar: 10 } });
+  const pose = withBody(body.pose, () => arms(
+    { arm: { e: 90, p: 90, b: 0 }, hand: { pr: 90, grip: 'open' } },
+    palmDown([body.shoulderX + 2, FLOOR_Y - 2.6, -6], [-0.7, -0.3, -0.85], 100),
+  ));
+  return scene(pose);
+};
+
+// Flexiones en pared: de pie, cuerpo recto inclinado; el pecho se acerca a la pared.
+const wallPushUp = (phase) => {
+  const WALL_X = 46;
+  const ankle = [-14, ANKLE_Y - 2, 0];
+  const lean = mix(24, 34, phase);
+  const dir = [Math.sin((lean * Math.PI) / 180), -Math.cos((lean * Math.PI) / 180), 0];
+  const P = madd(ankle, [dir, BODY.thigh + BODY.shin + 1]);
+  const pose = withBody({
+    pelvis: { at: P, pitch: lean }, neck: { flex: -10 },
+    legL: { to: add(ankle, [0, 0, 10]), pole: [1, 0, 0.1] }, footL: { plantar: 15 },
+    legR: { to: add(ankle, [0, 0, -10]), pole: [1, 0, -0.1] }, footR: { plantar: 15 },
+  }, (sk) => {
+    const sh = shoulderOf(sk, 'L');
+    return arms(
+      { arm: { to: [WALL_X - 2.6, sh[1] + 6, 22], pole: [-0.6, 0.4, 0.8] }, hand: { pr: 100, grip: 'flat', flex: -70 } },
+      { arm: { to: [WALL_X - 2.6, sh[1] + 6, -22], pole: [-0.6, 0.4, -0.8] }, hand: { pr: 100, grip: 'flat', flex: -70 } },
+    );
+  });
+  return scene(pose, () => E.aabb([WALL_X, FLOOR_Y - 200, -40], [WALL_X + 8, FLOOR_Y, 40], { bias: -40, opacity: 0.35 }));
+};
+
+// Flexiones esfinge (de tigre): de plancha sobre antebrazos a brazos estirados sin mover las manos.
+const sphinxPushUp = (phase) => {
+  const start = plankBody({ shoulderH: 26, toeX: -60 });
+  const hx = start.shoulderX + 22;
+  const body = plankBody({ shoulderH: mix(26, 46, phase), toeX: -60 });
+  const pose = withBody(body.pose, () => arms(
+    palmDown([hx, FLOOR_Y - 2.6, 9], [-0.5, 1, 0.3], 100),
+    palmDown([hx, FLOOR_Y - 2.6, -9], [-0.5, 1, -0.3], 100),
+  ));
+  return scene(pose);
+};
+
+// Flexiones hindúes (dive bomber): V invertida → el pecho pasa rasante entre las manos → perro boca arriba.
+const hinduPushUp = (phase) => {
+  const HAND_X = 30;
+  const ankle = [-78, FLOOR_Y - 12, 0];
+  // Rodillas: hacia adelante en la V; hacia el piso cuando la cadera baja.
+  const legs = (px, py = -1) => ({
+    legL: { to: add(ankle, [0, 0, 11]), pole: [px, py, 0.1] }, legR: { to: add(ankle, [0, 0, -11]), pole: [px, py, -0.1] },
+    footL: { plantar: -12 }, footR: { plantar: -12 },
+  });
+  const hands = arms(palmDown([HAND_X, FLOOR_Y - 2.6, 20], [-0.6, -0.4, 0.7], 100), palmDown([HAND_X, FLOOR_Y - 2.6, -20], [-0.6, -0.4, -0.7], 100));
+  if (phase < 0.25) {
+    // Vértice del triángulo piernas (73) / tronco + brazos (94) con base pies–manos.
+    const base = HAND_X - ankle[0];
+    const legLen = BODY.thigh + BODY.shin + 4;
+    const along = (legLen ** 2 - 94 ** 2 + base ** 2) / (2 * base);
+    const P = [ankle[0] + along, ankle[1] - Math.sqrt(Math.max(0, legLen ** 2 - along ** 2)), 0];
+    const toHands = [HAND_X - P[0], FLOOR_Y - 2.6 - P[1]];
+    const pitch = (Math.atan2(toHands[0], -toHands[1]) * 180) / Math.PI;
+    return scene({ pelvis: { at: P, pitch }, neck: { flex: 15 }, ...legs(1), ...hands });
+  }
+  if (phase < 0.75) {
+    const S = [HAND_X + 4, FLOOR_Y - 20, 0];
+    const P = pelvisFromShoulders(S, 110);
+    return scene({ pelvis: { at: P, pitch: 110 }, neck: { flex: -25 }, ...legs(0.2, 1), ...hands });
+  }
+  return scene({ pelvis: { at: [-6, FLOOR_Y - 24, 0], pitch: 78 }, spine: { flex: -30 }, neck: { flex: -30 }, ...legs(0.2, 1), ...hands });
 };
 
 // Fondos en paralelas: manos fijas en las barras, el cuerpo baja entre ellas.
@@ -310,4 +409,14 @@ export const CHEST_FIGURES = {
   'FLEXIONES PSEUDO PLANCHA': { build: pushUp({ pseudo: true, handX: -16, width: 18 }) },
   'FONDOS PARA PECHO': { build: dips({ leanTop: 18, leanBottom: 34, flare: 0.7, back: 6 }) },
   'FLEXIONES SOBRE LOS DEDOS': { build: pushUp({ fingertips: true }) },
+  'FLEXIONES ABIERTAS': { build: pushUp({ width: 31 }), view: 'front' },
+  'FLEXIONES DE NUDILLOS': { build: pushUp({ knuckles: true }) },
+  'FLEXIONES CON DEFICIT': { build: pushUp({ deficit: true }) },
+  'FLEXIONES A UNA MANO': { build: pushUp({ oneArm: true }), view: 'front' },
+  'FLEXIONES EN T': { build: tPushUp, view: 'front' },
+  'FLEXIONES EN PARED': { build: wallPushUp },
+  'FLEXIONES CON LIBERACION DE MANOS': { build: pushUp({ release: true }) },
+  'FLEXIONES ESFINGE': { build: sphinxPushUp },
+  'FLEXIONES HINDUES': { build: hinduPushUp },
+  'FLEXIONES CON BALON MEDICINAL': { build: pushUp({ ball: true }), view: 'front' },
 };

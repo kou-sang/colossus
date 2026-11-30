@@ -356,6 +356,106 @@ export const CHEST_GUIDES = {
     ],
     tip: 'Son de potencia: series cortas de 3–6 repeticiones con descanso completo, al principio de la sesión.',
   },
+  'FLEXIONES ABIERTAS': {
+    family: 'pushUp',
+    steps: [
+      'Apoya las manos a casi el doble del ancho de los hombros, con los dedos apuntando hacia adelante o un poco afuera.',
+      'Aprieta glúteos y abdomen para que el cuerpo quede como una tabla desde la cabeza hasta los talones.',
+      'Baja abriendo los codos hacia los costados hasta que el pecho quede a un puño del piso.',
+      'Empuja el piso como si quisieras juntar las manos y vuelve arriba.',
+    ],
+    tip: 'Al abrir las manos se acorta el recorrido del tríceps y el pecho estira más: no las abras tanto que moleste el hombro.',
+  },
+  'FLEXIONES DE NUDILLOS': {
+    family: 'pushUp',
+    steps: [
+      'Cierra los puños y apóyalos en el piso sobre los dos primeros nudillos, debajo de los hombros; usa una colchoneta si duele.',
+      'Mantén la muñeca recta, en línea con el antebrazo, sin doblarla hacia ningún lado.',
+      'Baja el cuerpo en bloque con los codos a unos 45° del tronco.',
+      'Sube empujando a través de los nudillos sin que los puños rueden.',
+    ],
+    tip: 'La muñeca neutra alivia a quien le duele apoyar la palma y suma unos centímetros de recorrido.',
+  },
+  'FLEXIONES CON DEFICIT': {
+    family: 'pushUp',
+    steps: [
+      'Coloca dos paraletas, discos o bloques bajo las manos, al ancho de los hombros, y tómalos firme.',
+      'Ponte en plancha con los pies en el piso y el cuerpo alineado.',
+      'Baja hasta que el pecho pase por debajo del nivel de las manos, sintiendo el estiramiento del pectoral.',
+      'Sube sin rebotar abajo, empujando con todo el pecho.',
+    ],
+    tip: 'El rango extra estira el pecho bajo carga: baja solo hasta donde el hombro siga cómodo y estable.',
+  },
+  'FLEXIONES A UNA MANO': {
+    family: 'pushUp',
+    steps: [
+      'Abre las piernas más que el ancho de la cadera para tener una base estable.',
+      'Apoya una mano bajo el centro del pecho y lleva la otra detrás de la espalda.',
+      'Baja girando lo mínimo posible el tronco, con el codo de apoyo pegado al cuerpo.',
+      'Empuja con fuerza manteniendo los hombros casi paralelos al piso y repite; luego cambia de brazo.',
+    ],
+    tip: 'Progresa con una mano elevada sobre un banco o con la otra apoyada en un balón antes de ir al piso.',
+  },
+  'FLEXIONES EN T': {
+    family: 'pushUp',
+    steps: [
+      'Haz una flexión completa con las manos bajo los hombros.',
+      'Al llegar arriba, gira todo el cuerpo hacia un lado y apoya el peso en una mano y en los bordes de los pies.',
+      'Lleva el brazo libre hacia el techo formando una T con los hombros alineados.',
+      'Vuelve a la plancha, haz otra flexión y gira hacia el otro lado.',
+    ],
+    tip: 'Gira cadera y hombros a la vez: si la cadera se queda atrás, el oblicuo deja de trabajar.',
+  },
+  'FLEXIONES EN PARED': {
+    family: 'pushUp',
+    steps: [
+      'Párate frente a una pared a un paso largo de distancia y apoya las palmas a la altura de los hombros.',
+      'Inclina el cuerpo recto hacia la pared, sobre la punta de los pies.',
+      'Dobla los codos hasta que la nariz casi toque la pared.',
+      'Empuja la pared hasta estirar los brazos sin quebrar la cadera.',
+    ],
+    tip: 'Es la versión más fácil: cuanto más lejos pongas los pies, más peso cargas en los brazos.',
+  },
+  'FLEXIONES CON LIBERACION DE MANOS': {
+    family: 'pushUp',
+    steps: [
+      'Desde la plancha alta, baja hasta apoyar el pecho y los muslos en el piso.',
+      'Despega las manos del piso un instante, abriendo los brazos hacia los costados.',
+      'Vuelve a apoyar las manos bajo los hombros.',
+      'Empuja el cuerpo entero hacia arriba en un solo bloque.',
+    ],
+    tip: 'Al soltar las manos se pierde el rebote: cada repetición arranca desde cero y obliga a bajar completo.',
+  },
+  'FLEXIONES ESFINGE': {
+    family: 'pushUp',
+    steps: [
+      'Colócate en plancha sobre los antebrazos, con las manos un poco por delante de los hombros.',
+      'Sin mover las manos, empuja el piso con las palmas para despegar los codos.',
+      'Estira los codos por completo hasta quedar en plancha alta.',
+      'Vuelve a bajar los antebrazos al piso despacio, controlando los codos.',
+    ],
+    tip: 'Ataca sobre todo el tríceps: si te cuesta, apoya las rodillas y mantén el cuerpo recto.',
+  },
+  'FLEXIONES HINDUES': {
+    family: 'pushUp',
+    steps: [
+      'Empieza en V invertida: manos y pies en el piso, cadera alta y brazos alineados con la espalda.',
+      'Dobla los codos y lleva la cara y el pecho rasantes al piso, entre las manos y hacia adelante.',
+      'Sigue el movimiento hasta estirar los brazos con la cadera baja y el pecho mirando al frente.',
+      'Empuja la cadera hacia atrás y arriba para volver a la V.',
+    ],
+    tip: 'Haz el arco fluido como una ola: trabaja hombros, pecho y movilidad de la columna en un solo gesto.',
+  },
+  'FLEXIONES CON BALON MEDICINAL': {
+    family: 'pushUp',
+    steps: [
+      'Apoya una mano sobre un balón medicinal y la otra en el piso, ambas a la altura del pecho.',
+      'Aprieta el balón para que no ruede y nivela los hombros.',
+      'Baja el pecho de forma pareja entre las dos manos.',
+      'Sube, cambia el balón a la otra mano y repite.',
+    ],
+    tip: 'La mano baja recibe más carga y la del balón exige estabilidad: alterna el lado en cada serie.',
+  },
   'FLEXIONES SPIDERMAN': {
     family: 'pushUp',
     steps: [

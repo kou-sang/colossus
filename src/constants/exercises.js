@@ -390,6 +390,18 @@ const CATALOG_ENTRIES = [
   ['PRESS DE PECHO HAMMER', 'PECHO', { pm: 46, ps: 12, pi: 12, dan: 14, tla: 13, se: 3 }, ['PRESS CONVERGENTE', 'PRESS ISOLATERAL']],
   ['FLEXIONES DE RODILLAS', 'PECHO', { pm: 40, ps: 12, pi: 10, dan: 15, tla: 12, tl: 4, ra: 4, se: 3 }, ['FLEXIONES APOYANDO RODILLAS', 'LAGARTIJAS DE RODILLAS']],
   ['FLEXIONES SPIDERMAN', 'PECHO', { pm: 34, ps: 10, pi: 9, dan: 14, tla: 11, tl: 3, ob: 10, ra: 5, rf: 4 }, ['SPIDERMAN PUSH UP']],
+  // 4.11.0: más variantes de flexiones (cada una con dibujo y técnica propios) y rotación externa en la rodilla.
+  ['FLEXIONES ABIERTAS', 'PECHO', { pm: 42, ps: 12, pi: 12, dan: 13, tla: 8, tl: 3, ra: 5, se: 5 }, ['FLEXIONES AGARRE ANCHO', 'WIDE PUSH UP']],
+  ['FLEXIONES DE NUDILLOS', 'PECHO', { pm: 36, ps: 12, pi: 10, dan: 15, tla: 12, tl: 4, ra: 5, se: 3, fx: 3 }, ['FLEXIONES CON PUÑOS', 'KNUCKLE PUSH UP']],
+  ['FLEXIONES CON DEFICIT', 'PECHO', { pm: 42, ps: 12, pi: 11, dan: 14, tla: 10, tl: 3, ra: 5, se: 3 }, ['DEFICIT PUSH UP', 'FLEXIONES EN PARALETAS', 'FLEXIONES EN PARALELAS BAJAS']],
+  ['FLEXIONES A UNA MANO', 'PECHO', { pm: 30, ps: 8, pi: 8, dan: 16, tla: 14, tl: 4, ob: 10, ra: 6, se: 4 }, ['ONE ARM PUSH UP', 'FLEXIONES A UN BRAZO']],
+  ['FLEXIONES EN T', 'PECHO', { pm: 32, ps: 10, pi: 8, dan: 14, dl: 6, tla: 10, ob: 10, ra: 5, se: 5 }, ['T PUSH UP', 'FLEXIONES CON ROTACION']],
+  ['FLEXIONES EN PARED', 'PECHO', { pm: 36, ps: 10, pi: 12, dan: 16, tla: 14, tl: 4, se: 4, ra: 4 }, ['WALL PUSH UP', 'FLEXIONES DE PIE EN LA PARED']],
+  ['FLEXIONES CON LIBERACION DE MANOS', 'PECHO', { pm: 36, ps: 12, pi: 10, dan: 15, tla: 11, tl: 4, ra: 5, se: 3, tm: 2, dp: 2 }, ['HAND RELEASE PUSH UP', 'FLEXIONES CON DESPEGUE DE MANOS']],
+  ['FLEXIONES ESFINGE', 'TRICEPS', { tla: 30, tl: 18, pm: 18, dan: 14, ra: 8, se: 6, ps: 6 }, ['SPHINX PUSH UP', 'FLEXIONES DE TIGRE', 'TIGER PUSH UP']],
+  ['FLEXIONES HINDUES', 'PECHO', { pm: 28, ps: 10, dan: 20, dl: 4, tla: 14, tl: 4, se: 6, lu: 6, ra: 4, ob: 4 }, ['HINDU PUSH UP', 'DIVE BOMBER', 'FLEXIONES DIVE BOMBER']],
+  ['FLEXIONES CON BALON MEDICINAL', 'PECHO', { pm: 36, ps: 11, pi: 10, dan: 15, tla: 12, tl: 4, ob: 6, se: 3, ra: 3 }, ['FLEXIONES CON UNA MANO EN BALON', 'FLEXIONES DESIGUALES']],
+  ['ROTACION EXTERNA CON CODO EN LA RODILLA', 'HOMBROS', { mr: 85, dp: 10, tm: 5 }, ['PULSEADA CON MANCUERNA', 'ROTACION EXTERNA SENTADO', 'ROTACION EXTERNA EN RODILLA', 'ROTACION CUBANA SENTADO']],
   ['CRUCE DE POLEAS UNILATERAL', 'PECHO', { pm: 48, pi: 22, ps: 12, dan: 8, ob: 5, se: 5 }, ['CRUCE A UNA MANO']],
   // Espalda
   ['DOMINADAS CON BANDA', 'ESPALDA', { da: 44, rm: 10, tm: 10, bi: 17, br: 6, ab: 6, ra: 4, dp: 3 }, ['DOMINADAS ASISTIDAS CON BANDA', 'PULL UP CON BANDA']],
